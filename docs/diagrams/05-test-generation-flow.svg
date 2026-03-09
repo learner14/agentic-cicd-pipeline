@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.1"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <polyline points="0,0 10,5 0,10" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <polyline points="0,0 10,5 0,10" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <polyline points="0,0 10,5 0,10" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="700" fill="#F8FAFC" rx="12"/>
+  <text x="450" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1E293B">Test Generation Flow -- LLM + Fallback</text>
+  <text x="450" y="58" text-anchor="middle" font-size="12" fill="#94A3B8">generate_tests job in PREPARE stage</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(300,80)">
+    <rect width="300" height="60" rx="10" fill="white" stroke="#8B5CF6" stroke-width="2" filter="url(#shadow)"/>
+    <text x="150" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#5B21B6">detect_changes</text>
+    <text x="150" y="46" text-anchor="middle" font-size="10" fill="#7C3AED">git diff --name-only -> changed Python files</text>
+  </g>
+
+  <path d="M 450 140 L 450 170" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(300,175)">
+    <rect width="300" height="60" rx="10" fill="white" stroke="#3B82F6" stroke-width="2" filter="url(#shadow)"/>
+    <text x="150" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#1D4ED8">Read Source Files</text>
+    <text x="150" y="46" text-anchor="middle" font-size="10" fill="#2563EB">Full content of each changed .py file</text>
+  </g>
+
+  <path d="M 450 235 L 450 265" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(250,270)">
+    <rect width="400" height="70" rx="10" fill="white" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)"/>
+    <text x="200" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E">POST /agent-gate</text>
+    <text x="200" y="46" text-anchor="middle" font-size="10" fill="#B45309">task: "generate_tests" | payload: diff + file content</text>
+    <text x="200" y="60" text-anchor="middle" font-size="10" fill="#B45309">Lambda retries up to 2x on malformed response</text>
+  </g>
+
+  <!-- Decision diamond -->
+  <g transform="translate(375,380)">
+    <polygon points="75,0 150,45 75,90 0,45" fill="white" stroke="#6B7280" stroke-width="2" filter="url(#shadow)"/>
+    <text x="75" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Valid JSON</text>
+    <text x="75" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">response?</text>
+  </g>
+
+  <path d="M 450 340 L 450 380" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- YES path -->
+  <path d="M 375 425 L 200 425 L 200 500" fill="none" stroke="#22C55E" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="280" y="418" text-anchor="middle" font-size="11" font-weight="700" fill="#22C55E">YES</text>
+
+  <g transform="translate(60,505)">
+    <rect width="280" height="90" rx="10" fill="white" stroke="#22C55E" stroke-width="2" filter="url(#shadow)"/>
+    <text x="140" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">LLM-Generated Tests</text>
+    <text x="140" y="46" text-anchor="middle" font-size="10" fill="#15803D">Agent returns pytest code blocks</text>
+    <text x="140" y="62" text-anchor="middle" font-size="10" fill="#15803D">Normalized + cleaned by CI script</text>
+    <text x="140" y="78" text-anchor="middle" font-size="10" fill="#15803D">Higher quality, context-aware</text>
+  </g>
+
+  <!-- NO path -->
+  <path d="M 525 425 L 700 425 L 700 500" fill="none" stroke="#EF4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <text x="620" y="418" text-anchor="middle" font-size="11" font-weight="700" fill="#EF4444">NO</text>
+
+  <g transform="translate(560,505)">
+    <rect width="280" height="90" rx="10" fill="white" stroke="#EF4444" stroke-width="2" filter="url(#shadow)"/>
+    <text x="140" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#DC2626">Fallback Generation</text>
+    <text x="140" y="46" text-anchor="middle" font-size="10" fill="#B91C1C">AST parse -> extract function names</text>
+    <text x="140" y="62" text-anchor="middle" font-size="10" fill="#B91C1C">Generate import + existence tests</text>
+    <text x="140" y="78" text-anchor="middle" font-size="10" fill="#B91C1C">Deterministic, always works</text>
+  </g>
+
+  <!-- Merge paths -->
+  <path d="M 200 595 L 200 625 L 450 625" fill="none" stroke="#94A3B8" stroke-width="2"/>
+  <path d="M 700 595 L 700 625 L 460 625" fill="none" stroke="#94A3B8" stroke-width="2"/>
+  <path d="M 450 625 L 450 640" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(250,645)">
+    <rect width="400" height="40" rx="10" fill="white" stroke="#8B5CF6" stroke-width="2" filter="url(#shadow)"/>
+    <text x="200" y="26" text-anchor="middle" font-size="12" font-weight="600" fill="#5B21B6">validate_tests (AST check) -> persist_tests (bot commit)</text>
+  </g>
+
+  <!-- Side annotations -->
+  <g transform="translate(30,270)">
+    <rect width="200" height="80" rx="8" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="100" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#78350F">Lambda Retry Logic</text>
+    <text x="100" y="38" text-anchor="middle" font-size="9" fill="#92400E">Attempt 1: invoke agent</text>
+    <text x="100" y="52" text-anchor="middle" font-size="9" fill="#92400E">If malformed -> Attempt 2</text>
+    <text x="100" y="66" text-anchor="middle" font-size="9" fill="#92400E">If still fails -> 200 + empty tests</text>
+  </g>
+
+  <text x="450" y="698" text-anchor="middle" font-size="11" fill="#94A3B8">LLM path produces smart, context-aware tests | Fallback path ensures tests are always generated</text>
+</svg>

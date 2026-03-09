@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.1"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <polyline points="0,0 10,5 0,10" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="650" fill="#F8FAFC" rx="12"/>
+  <text x="450" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1E293B">Risk Scoring -- Agent Review Decision Engine</text>
+
+  <!-- Input artifacts -->
+  <g transform="translate(50,70)">
+    <rect width="800" height="90" rx="12" fill="white" stroke="#3B82F6" stroke-width="2" filter="url(#shadow)"/>
+    <text x="400" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">Input Artifacts (collected from previous stages)</text>
+
+    <rect x="20" y="38" width="170" height="40" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="105" y="55" text-anchor="middle" font-size="10" font-weight="600" fill="#1D4ED8">Code Diff</text>
+    <text x="105" y="70" text-anchor="middle" font-size="9" fill="#2563EB">changed_files.json</text>
+
+    <rect x="210" y="38" width="170" height="40" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="295" y="55" text-anchor="middle" font-size="10" font-weight="600" fill="#1D4ED8">Lint Results</text>
+    <text x="295" y="70" text-anchor="middle" font-size="9" fill="#2563EB">lint.txt (ruff)</text>
+
+    <rect x="400" y="38" width="170" height="40" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="485" y="55" text-anchor="middle" font-size="10" font-weight="600" fill="#1D4ED8">Test Results</text>
+    <text x="485" y="70" text-anchor="middle" font-size="9" fill="#2563EB">junit.xml (pytest)</text>
+
+    <rect x="590" y="38" width="190" height="40" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="685" y="55" text-anchor="middle" font-size="10" font-weight="600" fill="#1D4ED8">Security Scan</text>
+    <text x="685" y="70" text-anchor="middle" font-size="9" fill="#2563EB">security.txt (bandit)</text>
+  </g>
+
+  <path d="M 450 160 L 450 190" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Bedrock Agent -->
+  <g transform="translate(200,195)">
+    <rect width="500" height="80" rx="12" fill="white" stroke="#8B5CF6" stroke-width="2" filter="url(#shadow)"/>
+    <text x="250" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#5B21B6">Amazon Bedrock Agent (Nova Pro)</text>
+    <text x="250" y="48" text-anchor="middle" font-size="11" fill="#7C3AED">Analyzes all artifacts holistically</text>
+    <text x="250" y="66" text-anchor="middle" font-size="10" fill="#7C3AED">Returns: risk_score, risk_drivers, summary, inline_comments</text>
+  </g>
+
+  <path d="M 450 275 L 450 305" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Risk Score breakdown -->
+  <g transform="translate(50,310)">
+    <rect width="800" height="160" rx="12" fill="white" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="800" height="30" rx="12" fill="#F59E0B"/>
+    <rect x="0" y="15" width="800" height="15" fill="#F59E0B"/>
+    <text x="400" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="white">Risk Score Components (0-100)</text>
+
+    <rect x="20" y="42" width="180" height="55" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="110" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#78350F">Code Complexity</text>
+    <text x="110" y="76" text-anchor="middle" font-size="9" fill="#92400E">Large diffs, many files</text>
+    <text x="110" y="90" text-anchor="middle" font-size="9" fill="#92400E">New dependencies added</text>
+
+    <rect x="215" y="42" width="180" height="55" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="305" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#78350F">Quality Signals</text>
+    <text x="305" y="76" text-anchor="middle" font-size="9" fill="#92400E">Lint violations found</text>
+    <text x="305" y="90" text-anchor="middle" font-size="9" fill="#92400E">Test failures detected</text>
+
+    <rect x="410" y="42" width="180" height="55" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="500" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#78350F">Security Findings</text>
+    <text x="500" y="76" text-anchor="middle" font-size="9" fill="#92400E">Bandit high-severity issues</text>
+    <text x="500" y="90" text-anchor="middle" font-size="9" fill="#92400E">Known vulnerabilities</text>
+
+    <rect x="605" y="42" width="180" height="55" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="695" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#78350F">Code Patterns</text>
+    <text x="695" y="76" text-anchor="middle" font-size="9" fill="#92400E">Anti-patterns detected</text>
+    <text x="695" y="90" text-anchor="middle" font-size="9" fill="#92400E">Missing error handling</text>
+
+    <rect x="20" y="110" width="760" height="35" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="400" y="133" text-anchor="middle" font-size="10" font-weight="600" fill="#991B1B">Fallback: If agent unavailable -> deterministic score from test/lint/security signals only</text>
+  </g>
+
+  <path d="M 450 470 L 450 500" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Decision thresholds -->
+  <g transform="translate(100,505)">
+    <rect width="700" height="120" rx="12" fill="white" stroke="#6B7280" stroke-width="2" filter="url(#shadow)"/>
+    <text x="350" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Risk Gate Decision Thresholds</text>
+
+    <rect x="20" y="45" width="200" height="60" rx="8" fill="#F0FDF4" stroke="#22C55E" stroke-width="2"/>
+    <text x="120" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">PASS</text>
+    <text x="120" y="88" text-anchor="middle" font-size="12" fill="#15803D">score &lt; 50</text>
+    <text x="120" y="100" text-anchor="middle" font-size="9" fill="#16A34A">Pipeline succeeds</text>
+
+    <rect x="250" y="45" width="200" height="60" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+    <text x="350" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#92400E">WARN</text>
+    <text x="350" y="88" text-anchor="middle" font-size="12" fill="#B45309">score 50 - 74</text>
+    <text x="350" y="100" text-anchor="middle" font-size="9" fill="#D97706">Pipeline succeeds with warning</text>
+
+    <rect x="480" y="45" width="200" height="60" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+    <text x="580" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">FAIL</text>
+    <text x="580" y="88" text-anchor="middle" font-size="12" fill="#B91C1C">score 75+</text>
+    <text x="580" y="100" text-anchor="middle" font-size="9" fill="#EF4444">Shows as warning (allow_failure)</text>
+  </g>
+
+  <text x="450" y="642" text-anchor="middle" font-size="11" fill="#94A3B8">Risk score is AI-generated with deterministic fallback | Posted as MR comment with risk drivers breakdown</text>
+</svg>

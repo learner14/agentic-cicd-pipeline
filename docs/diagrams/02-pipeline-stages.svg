@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.1"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <polyline points="0,0 10,5 0,10" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="520" fill="#F8FAFC" rx="12"/>
+  <text x="550" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1E293B">GitLab CI/CD Pipeline -- 6 Stages</text>
+
+  <!-- Stage 1: Prepare -->
+  <g transform="translate(30,60)">
+    <rect width="250" height="280" rx="12" fill="white" stroke="#8B5CF6" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="250" height="32" rx="12" fill="#8B5CF6"/>
+    <rect x="0" y="16" width="250" height="16" fill="#8B5CF6"/>
+    <text x="125" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="white">1. PREPARE</text>
+    <text x="125" y="54" text-anchor="middle" font-size="9" fill="#7C3AED">MR events only</text>
+
+    <rect x="15" y="68" width="220" height="40" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="125" y="84" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">detect_changes</text>
+    <text x="125" y="99" text-anchor="middle" font-size="9" fill="#7C3AED">git diff -> artifacts</text>
+
+    <path d="M 125 108 L 125 120" stroke="#C4B5FD" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="15" y="122" width="220" height="40" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="125" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">generate_tests</text>
+    <text x="125" y="153" text-anchor="middle" font-size="9" fill="#7C3AED">Bedrock Agent -> pytest code</text>
+
+    <path d="M 125 162 L 125 174" stroke="#C4B5FD" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="15" y="176" width="220" height="40" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="125" y="192" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">validate_tests</text>
+    <text x="125" y="207" text-anchor="middle" font-size="9" fill="#7C3AED">AST safety gates</text>
+
+    <path d="M 125 216 L 125 228" stroke="#C4B5FD" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="15" y="230" width="220" height="40" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="125" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">persist_tests</text>
+    <text x="125" y="261" text-anchor="middle" font-size="9" fill="#7C3AED">Bot commit (optional)</text>
+  </g>
+
+  <path d="M 280 200 L 305 200" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Lint -->
+  <g transform="translate(310,120)">
+    <rect width="140" height="160" rx="12" fill="white" stroke="#3B82F6" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="140" height="32" rx="12" fill="#3B82F6"/>
+    <rect x="0" y="16" width="140" height="16" fill="#3B82F6"/>
+    <text x="70" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="white">2. LINT</text>
+
+    <rect x="15" y="48" width="110" height="45" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="70" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="#1D4ED8">ruff check .</text>
+    <text x="70" y="83" text-anchor="middle" font-size="9" fill="#2563EB">Python linter</text>
+
+    <text x="70" y="115" text-anchor="middle" font-size="10" fill="#64748B">Output:</text>
+    <text x="70" y="130" text-anchor="middle" font-size="10" font-weight="600" fill="#3B82F6">lint.txt</text>
+  </g>
+
+  <path d="M 450 200 L 475 200" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Test -->
+  <g transform="translate(480,120)">
+    <rect width="140" height="160" rx="12" fill="white" stroke="#10B981" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="140" height="32" rx="12" fill="#10B981"/>
+    <rect x="0" y="16" width="140" height="16" fill="#10B981"/>
+    <text x="70" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="white">3. TEST</text>
+
+    <rect x="15" y="48" width="110" height="45" rx="6" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1"/>
+    <text x="70" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">pytest -v</text>
+    <text x="70" y="83" text-anchor="middle" font-size="9" fill="#047857">Manual + Generated</text>
+
+    <text x="70" y="115" text-anchor="middle" font-size="10" fill="#64748B">Output:</text>
+    <text x="70" y="130" text-anchor="middle" font-size="10" font-weight="600" fill="#10B981">junit.xml</text>
+  </g>
+
+  <path d="M 620 200 L 645 200" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Security -->
+  <g transform="translate(650,120)">
+    <rect width="140" height="160" rx="12" fill="white" stroke="#EF4444" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="140" height="32" rx="12" fill="#EF4444"/>
+    <rect x="0" y="16" width="140" height="16" fill="#EF4444"/>
+    <text x="70" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="white">4. SECURITY</text>
+
+    <rect x="15" y="48" width="110" height="45" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="70" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="#991B1B">bandit</text>
+    <text x="70" y="83" text-anchor="middle" font-size="9" fill="#B91C1C">+ pip-audit</text>
+
+    <text x="70" y="115" text-anchor="middle" font-size="10" fill="#64748B">Output:</text>
+    <text x="70" y="130" text-anchor="middle" font-size="10" font-weight="600" fill="#EF4444">security.txt</text>
+  </g>
+
+  <path d="M 790 200 L 815 200" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5: Agent Review -->
+  <g transform="translate(820,90)">
+    <rect width="250" height="220" rx="12" fill="white" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="250" height="32" rx="12" fill="#F59E0B"/>
+    <rect x="0" y="16" width="250" height="16" fill="#F59E0B"/>
+    <text x="125" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="white">5. AGENT REVIEW</text>
+    <text x="125" y="54" text-anchor="middle" font-size="9" fill="#B45309">MR events only</text>
+
+    <rect x="15" y="65" width="220" height="30" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="125" y="85" text-anchor="middle" font-size="10" font-weight="600" fill="#78350F">Collect all artifacts</text>
+
+    <path d="M 125 95 L 125 103" stroke="#FCD34D" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="15" y="105" width="220" height="30" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="125" y="125" text-anchor="middle" font-size="10" font-weight="600" fill="#78350F">Call Bedrock Agent</text>
+
+    <path d="M 125 135 L 125 143" stroke="#FCD34D" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="15" y="145" width="220" height="30" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="125" y="165" text-anchor="middle" font-size="10" font-weight="600" fill="#78350F">Post MR comments + risk score</text>
+
+    <path d="M 125 175 L 125 183" stroke="#FCD34D" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="15" y="185" width="220" height="25" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="125" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Risk Gate: PASS / FAIL</text>
+  </g>
+
+  <!-- Stage 6: Deploy -->
+  <g transform="translate(480,380)">
+    <rect width="200" height="80" rx="12" fill="white" stroke="#6B7280" stroke-width="2" stroke-dasharray="6,3" filter="url(#shadow)"/>
+    <rect width="200" height="32" rx="12" fill="#6B7280"/>
+    <rect x="0" y="16" width="200" height="16" fill="#6B7280"/>
+    <text x="100" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="white">6. DEPLOY</text>
+    <text x="100" y="58" text-anchor="middle" font-size="11" fill="#4B5563">deploy_staging</text>
+    <text x="100" y="72" text-anchor="middle" font-size="9" fill="#9CA3AF">Manual | main branch only</text>
+  </g>
+
+  <path d="M 945 310 L 945 420 L 680 420" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <g transform="translate(30,420)">
+    <rect width="250" height="80" rx="8" fill="white" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="15" y="22" font-size="11" font-weight="700" fill="#475569">Legend</text>
+    <circle cx="25" cy="40" r="5" fill="#8B5CF6"/>
+    <text x="38" y="44" font-size="10" fill="#64748B">AI-powered stage (Bedrock Agent)</text>
+    <circle cx="25" cy="60" r="5" fill="#3B82F6"/>
+    <text x="38" y="64" font-size="10" fill="#64748B">Traditional CI stage</text>
+  </g>
+
+  <text x="550" y="505" text-anchor="middle" font-size="11" fill="#94A3B8">Pipeline runs on every MR update | Prepare + Agent Review are AI-powered | Deploy is manual</text>
+</svg>

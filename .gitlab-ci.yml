@@ -1,0 +1,158 @@
+stages:
+  - prepare
+  - lint
+  - test
+  - security
+  - agent_review
+  - deploy
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  GIT_DEPTH: "0"
+
+default:
+  image: python:3.12
+  cache:
+    paths:
+      - .cache/pip
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt -r requirements-dev.txt
+
+detect_changes:
+  stage: prepare
+  script:
+    - mkdir -p artifacts
+    - python ci/detect_changes.py
+  artifacts:
+    when: always
+    paths:
+      - artifacts/changed_files.txt
+      - artifacts/changed_python_files.txt
+      - artifacts/changes.diff
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+generate_tests:
+  stage: prepare
+  needs:
+    - job: detect_changes
+      artifacts: true
+  script:
+    - mkdir -p artifacts
+    - python ci/generate_tests_from_diff.py
+  artifacts:
+    when: always
+    paths:
+      - artifacts/generated_tests_manifest.json
+      - tests/generated/
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+validate_generated_tests:
+  stage: prepare
+  needs:
+    - job: generate_tests
+      artifacts: true
+  script:
+    - python ci/validate_generated_tests.py
+  artifacts:
+    when: always
+    paths:
+      - artifacts/generated_tests_manifest.json
+      - tests/generated/
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+persist_generated_tests:
+  stage: prepare
+  needs:
+    - job: validate_generated_tests
+      artifacts: true
+  script:
+    - python ci/persist_generated_tests.py
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $AUTO_COMMIT_GENERATED_TESTS == "true"
+
+lint:
+  stage: lint
+  script:
+    - mkdir -p artifacts
+    - ruff check . | tee artifacts/lint.txt
+  artifacts:
+    when: always
+    paths:
+      - artifacts/lint.txt
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+unit_test:
+  stage: test
+  needs:
+    - job: persist_generated_tests
+      optional: true
+    - job: validate_generated_tests
+      artifacts: true
+      optional: true
+  script:
+    - mkdir -p artifacts
+    - pytest -v --tb=short --junitxml=artifacts/junit.xml | tee artifacts/test.txt
+  artifacts:
+    when: always
+    paths:
+      - artifacts/test.txt
+      - artifacts/junit.xml
+    reports:
+      junit: artifacts/junit.xml
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+security_scan:
+  stage: security
+  script:
+    - mkdir -p artifacts
+    - bandit -q -r app | tee artifacts/security.txt
+    - pip-audit -r requirements.txt | tee -a artifacts/security.txt
+  artifacts:
+    when: always
+    paths:
+      - artifacts/security.txt
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+mr_review:
+  stage: agent_review
+  needs:
+    - job: detect_changes
+      artifacts: true
+      optional: true
+    - job: lint
+      artifacts: true
+    - job: unit_test
+      artifacts: true
+    - job: security_scan
+      artifacts: true
+  script:
+    - python ci/mr_review_agent.py
+  artifacts:
+    when: always
+    paths:
+      - artifacts/mr_review_result.json
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+deploy_staging:
+  stage: deploy
+  script:
+    - echo "Deploy step placeholder"
+  environment:
+    name: staging
+  when: manual
+  only:
+    - main

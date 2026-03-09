@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.1"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <polyline points="0,0 10,5 0,10" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <linearGradient id="awsOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9900"/>
+      <stop offset="100%" stop-color="#E88B00"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="600" fill="#F8FAFC" rx="12"/>
+  <text x="450" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1E293B">AWS CDK Stack -- AgentGateStack</text>
+  <text x="450" y="58" text-anchor="middle" font-size="12" fill="#94A3B8">Deployed via: cdk deploy --parameters AgentGatewayApiKeyValue=$KEY</text>
+
+  <rect x="40" y="75" width="820" height="480" rx="14" fill="white" stroke="#FF9900" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="40" y="75" width="820" height="36" rx="14" fill="url(#awsOrange)"/>
+  <rect x="40" y="95" width="820" height="16" fill="url(#awsOrange)"/>
+  <text x="450" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="white">AWS Cloud (us-west-2)</text>
+
+  <!-- GitLab CI caller -->
+  <g transform="translate(60,130)">
+    <rect width="180" height="60" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="90" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="#9A3412">GitLab CI Runner</text>
+    <text x="90" y="46" text-anchor="middle" font-size="10" fill="#C2410C">POST /agent-gate</text>
+  </g>
+
+  <path d="M 240 160 L 310 160" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="275" y="150" text-anchor="middle" font-size="9" fill="#64748B">HTTPS</text>
+
+  <!-- API Gateway -->
+  <g transform="translate(320,120)">
+    <rect width="260" height="170" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="130" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">Amazon API Gateway</text>
+    <text x="130" y="42" text-anchor="middle" font-size="10" fill="#A16207">REST API | prod stage</text>
+
+    <rect x="20" y="56" width="220" height="35" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="130" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#78350F">POST /agent-gate</text>
+    <text x="130" y="84" text-anchor="middle" font-size="9" fill="#92400E">API Key Required</text>
+
+    <rect x="20" y="100" width="100" height="28" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="70" y="119" text-anchor="middle" font-size="10" font-weight="600" fill="#78350F">API Key</text>
+
+    <rect x="140" y="100" width="100" height="28" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="190" y="119" text-anchor="middle" font-size="10" font-weight="600" fill="#78350F">Usage Plan</text>
+
+    <text x="130" y="155" text-anchor="middle" font-size="9" fill="#B45309">LambdaIntegration</text>
+  </g>
+
+  <path d="M 450 290 L 450 320" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Lambda -->
+  <g transform="translate(260,330)">
+    <rect width="380" height="100" rx="12" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="190" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#9A3412">AWS Lambda Function</text>
+
+    <rect x="15" y="40" width="170" height="22" rx="4" fill="#FFEDD5"/>
+    <text x="100" y="56" text-anchor="middle" font-size="10" fill="#C2410C">Python 3.12 | 512 MB</text>
+
+    <rect x="195" y="40" width="170" height="22" rx="4" fill="#FFEDD5"/>
+    <text x="280" y="56" text-anchor="middle" font-size="10" fill="#C2410C">Timeout: 120s</text>
+
+    <text x="190" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="#7C2D12">Handler: bedrock_agent_handler.lambda_handler</text>
+    <text x="190" y="96" text-anchor="middle" font-size="9" fill="#A16207">Env: BEDROCK_AGENT_ID | BEDROCK_AGENT_ALIAS_ID</text>
+  </g>
+
+  <path d="M 450 430 L 450 460" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="475" y="450" font-size="9" fill="#64748B">InvokeAgent</text>
+
+  <!-- Bedrock Agent -->
+  <g transform="translate(210,465)">
+    <rect width="480" height="80" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="240" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#5B21B6">Amazon Bedrock Agent</text>
+
+    <rect x="15" y="38" width="140" height="28" rx="6" fill="#DDD6FE" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="85" y="57" text-anchor="middle" font-size="10" font-weight="600" fill="#6D28D9">cicd-poc-agent</text>
+
+    <rect x="170" y="38" width="140" height="28" rx="6" fill="#DDD6FE" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="240" y="57" text-anchor="middle" font-size="10" font-weight="600" fill="#6D28D9">Nova Pro v1:0</text>
+
+    <rect x="325" y="38" width="140" height="28" rx="6" fill="#DDD6FE" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="395" y="57" text-anchor="middle" font-size="10" font-weight="600" fill="#6D28D9">Alias: poc</text>
+  </g>
+
+  <!-- IAM Roles -->
+  <g transform="translate(680,130)">
+    <rect width="160" height="160" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="80" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">IAM Roles</text>
+
+    <rect x="10" y="38" width="140" height="50" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="80" y="56" text-anchor="middle" font-size="10" font-weight="600" fill="#1D4ED8">Agent Role</text>
+    <text x="80" y="72" text-anchor="middle" font-size="8" fill="#3B82F6">bedrock:InvokeModel</text>
+    <text x="80" y="82" text-anchor="middle" font-size="8" fill="#3B82F6">InvokeModelWithStream</text>
+
+    <rect x="10" y="98" width="140" height="50" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="80" y="116" text-anchor="middle" font-size="10" font-weight="600" fill="#1D4ED8">Lambda Role</text>
+    <text x="80" y="132" text-anchor="middle" font-size="8" fill="#3B82F6">bedrock:InvokeAgent</text>
+    <text x="80" y="142" text-anchor="middle" font-size="8" fill="#3B82F6">bedrock-agent-runtime:*</text>
+  </g>
+
+  <!-- Stack Outputs -->
+  <g transform="translate(680,325)">
+    <rect width="160" height="110" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="80" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Stack Outputs</text>
+    <text x="80" y="44" text-anchor="middle" font-size="9" fill="#15803D">AgentGatewayUrl</text>
+    <text x="80" y="60" text-anchor="middle" font-size="9" fill="#15803D">AgentGatewayAuthHeader</text>
+    <text x="80" y="76" text-anchor="middle" font-size="9" fill="#15803D">BedrockAgentId</text>
+    <text x="80" y="92" text-anchor="middle" font-size="9" fill="#15803D">BedrockAgentAliasId</text>
+  </g>
+</svg>

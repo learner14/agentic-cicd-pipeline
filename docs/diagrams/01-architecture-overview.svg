@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.1"/>
+    </filter>
+    <linearGradient id="gitlabGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FC6D26"/>
+      <stop offset="100%" stop-color="#E24329"/>
+    </linearGradient>
+    <linearGradient id="awsGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9900"/>
+      <stop offset="100%" stop-color="#E88B00"/>
+    </linearGradient>
+    <linearGradient id="outputGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <polyline points="0,0 10,5 0,10" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <polyline points="0,0 10,5 0,10" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="700" fill="#F8FAFC" rx="12"/>
+  <text x="550" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#1E293B">Agentic CI/CD Pipeline -- Architecture Overview</text>
+
+  <!-- Developer -->
+  <g transform="translate(60,70)">
+    <rect width="140" height="70" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="70" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Developer</text>
+    <text x="70" y="52" text-anchor="middle" font-size="11" fill="#64748B">push / MR</text>
+  </g>
+
+  <line x1="200" y1="105" x2="280" y2="105" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- GitLab Section -->
+  <g transform="translate(280,55)">
+    <rect width="340" height="260" rx="14" fill="white" stroke="#FC6D26" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="340" height="36" rx="14" fill="url(#gitlabGrad)"/>
+    <rect x="0" y="18" width="340" height="18" fill="url(#gitlabGrad)"/>
+    <text x="170" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="white">Self-Hosted GitLab (Docker)</text>
+
+    <rect x="20" y="50" width="135" height="45" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+    <text x="87" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="#9A3412">Merge Request</text>
+    <text x="87" y="82" text-anchor="middle" font-size="10" fill="#C2410C">Code + Diff</text>
+
+    <rect x="180" y="50" width="140" height="45" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+    <text x="250" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="#9A3412">CI/CD Pipeline</text>
+    <text x="250" y="82" text-anchor="middle" font-size="10" fill="#C2410C">6 Stages</text>
+
+    <rect x="20" y="110" width="300" height="45" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="170" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="#991B1B">GitLab Runner (Docker Executor)</text>
+    <text x="170" y="142" text-anchor="middle" font-size="10" fill="#B91C1C">Python 3.12 | Ruff | Pytest | Bandit</text>
+
+    <rect x="20" y="170" width="300" height="72" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="170" y="188" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">CI Scripts (ci/)</text>
+    <text x="170" y="204" text-anchor="middle" font-size="10" fill="#15803D">detect_changes | generate_tests</text>
+    <text x="170" y="218" text-anchor="middle" font-size="10" fill="#15803D">validate_tests | mr_review_agent</text>
+    <text x="170" y="232" text-anchor="middle" font-size="10" fill="#15803D">persist_generated_tests</text>
+  </g>
+
+  <path d="M 620 185 L 680 185" stroke="#94A3B8" stroke-width="2.5" fill="none" marker-end="url(#arrowGray)"/>
+  <text x="650" y="175" text-anchor="middle" font-size="10" fill="#64748B">HTTPS POST</text>
+  <text x="650" y="197" text-anchor="middle" font-size="9" fill="#94A3B8">JSON payload</text>
+
+  <!-- AWS Section -->
+  <g transform="translate(700,55)">
+    <rect width="360" height="260" rx="14" fill="white" stroke="#FF9900" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="360" height="36" rx="14" fill="url(#awsGrad)"/>
+    <rect x="0" y="18" width="360" height="18" fill="url(#awsGrad)"/>
+    <text x="180" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="white">AWS Cloud</text>
+
+    <rect x="20" y="50" width="320" height="45" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+    <text x="180" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">API Gateway (REST)</text>
+    <text x="180" y="82" text-anchor="middle" font-size="10" fill="#A16207">POST /agent-gate | API Key Auth</text>
+
+    <rect x="20" y="110" width="320" height="50" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+    <text x="180" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="#78350F">Lambda Function</text>
+    <text x="180" y="144" text-anchor="middle" font-size="10" fill="#92400E">bedrock_agent_handler.py | 120s | 512MB</text>
+
+    <rect x="20" y="175" width="320" height="65" rx="8" fill="#EDE9FE" stroke="#A78BFA" stroke-width="1"/>
+    <text x="180" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">Amazon Bedrock Agent</text>
+    <text x="180" y="211" text-anchor="middle" font-size="10" fill="#6D28D9">Model: Amazon Nova Pro v1:0</text>
+    <text x="180" y="225" text-anchor="middle" font-size="10" fill="#7C3AED">Tasks: generate_tests | mr_review | quality_gate</text>
+  </g>
+
+  <!-- Outputs Section -->
+  <g transform="translate(280,370)">
+    <rect width="780" height="140" rx="14" fill="white" stroke="#22C55E" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="780" height="36" rx="14" fill="url(#outputGrad)"/>
+    <rect x="0" y="18" width="780" height="18" fill="url(#outputGrad)"/>
+    <text x="390" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="white">Pipeline Outputs</text>
+
+    <rect x="20" y="50" width="170" height="70" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="105" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">MR Summary Note</text>
+    <text x="105" y="106" text-anchor="middle" font-size="10" fill="#15803D">Risk score + drivers</text>
+
+    <rect x="210" y="50" width="170" height="70" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="295" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">Inline Comments</text>
+    <text x="295" y="106" text-anchor="middle" font-size="10" fill="#15803D">Line-level findings</text>
+
+    <rect x="400" y="50" width="170" height="70" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="485" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">Generated Tests</text>
+    <text x="485" y="106" text-anchor="middle" font-size="10" fill="#15803D">tests/generated/*.py</text>
+
+    <rect x="590" y="50" width="170" height="70" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="675" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">CI Artifacts</text>
+    <text x="675" y="106" text-anchor="middle" font-size="10" fill="#15803D">JUnit | JSON | Reports</text>
+  </g>
+
+  <path d="M 450 315 L 450 370" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <path d="M 880 315 L 880 345 L 670 345 L 670 370" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- Risk Gate -->
+  <g transform="translate(380,550)">
+    <rect width="340" height="70" rx="14" fill="white" stroke="#EF4444" stroke-width="2" filter="url(#shadow)"/>
+    <text x="170" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#DC2626">Risk Gate</text>
+    <text x="170" y="48" text-anchor="middle" font-size="11" fill="#7F1D1D">score &lt; 50: PASS | score 50-74: WARN | score &gt;= 75: FAIL</text>
+  </g>
+
+  <path d="M 550 510 L 550 550" fill="none" stroke="#EF4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <text x="550" y="660" text-anchor="middle" font-size="11" fill="#94A3B8">GitLab CI | AWS Lambda | Amazon Bedrock Agent (Nova Pro) | API Gateway | CDK</text>
+</svg>
